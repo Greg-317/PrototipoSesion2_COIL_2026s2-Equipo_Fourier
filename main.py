@@ -30,6 +30,11 @@ class Aula:
         self.capacidad = capacidad
         self.ubicacion = ubicacion
         self.reservas = []
+    def mostrar_informacion(self):
+        print("\n--- INFORMACIÓN DEL AULA ---")
+        print(f"Código: {self.codigo}")
+        print(f"Capacidad: {self.capacidad} estudiantes")
+        print(f"Ubicación: {self.ubicacion}")    
 
     def esta_disponible(self, fecha, hora_inicio, hora_fin):
         for reserva in self.reservas:
@@ -77,6 +82,11 @@ docente1 = Docente("Carlos Perez", "12345")
 aula1 = Aula("A101", 30, "Edificio A")
 aula2 = Aula("B202", 25, "Edificio B")
 aula3 = Aula("C303", 40, "Edificio C")
+print("\nCONSULTA DE INFORMACIÓN DE LAS AULAS")
+
+aula1.mostrar_informacion()
+aula2.mostrar_informacion()
+aula3.mostrar_informacion()
 
 
 # REGISTRO DE RESERVAS
