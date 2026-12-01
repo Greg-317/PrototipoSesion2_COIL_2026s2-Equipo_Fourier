@@ -1,0 +1,108 @@
+class Docente:
+    def __init__(self, nombre, identificacion):
+        self.nombre = nombre
+        self.identificacion = identificacion
+
+    def consultar_disponibilidad(self, aulas, fecha, hora_inicio, hora_fin):
+        print(f"\nDocente: {self.nombre}")
+        print(f"Consultando aulas para el {fecha}")
+        print(f"Horario: {hora_inicio} - {hora_fin}")
+        print("\nAulas disponibles:")
+
+        disponibles = 0
+
+        for aula in aulas:
+            if aula.esta_disponible(fecha, hora_inicio, hora_fin):
+                print(
+                    f"- {aula.codigo} | "
+                    f"Capacidad: {aula.capacidad} | "
+                    f"Ubicación: {aula.ubicacion}"
+                )
+                disponibles += 1
+
+        if disponibles == 0:
+            print("No existen aulas disponibles.")
+
+
+class Aula:
+    def __init__(self, codigo, capacidad, ubicacion):
+        self.codigo = codigo
+        self.capacidad = capacidad
+        self.ubicacion = ubicacion
+        self.reservas = []
+
+    def esta_disponible(self, fecha, hora_inicio, hora_fin):
+        for reserva in self.reservas:
+            if reserva.fecha == fecha:
+                if (
+                    hora_inicio < reserva.hora_fin
+                    and hora_fin > reserva.hora_inicio
+                ):
+                    return False
+
+        return True
+
+    def agregar_reserva(self, reserva):
+        if self.esta_disponible(
+            reserva.fecha,
+            reserva.hora_inicio,
+            reserva.hora_fin
+        ):
+            self.reservas.append(reserva)
+            print(f"Reserva registrada en el aula {self.codigo}")
+            return True
+
+        print(f"Conflicto: el aula {self.codigo} ya está ocupada.")
+        return False
+
+
+class Reserva:
+    def __init__(self, fecha, hora_inicio, hora_fin):
+        self.fecha = fecha
+        self.hora_inicio = hora_inicio
+        self.hora_fin = hora_fin
+
+    def verificar_conflicto(self, aula):
+        return not aula.esta_disponible(
+            self.fecha,
+            self.hora_inicio,
+            self.hora_fin
+        )
+
+
+# CREACION DE OBJETOS
+
+docente1 = Docente("Carlos Perez", "12345")
+
+aula1 = Aula("A101", 30, "Edificio A")
+aula2 = Aula("B202", 25, "Edificio B")
+aula3 = Aula("C303", 40, "Edificio C")
+
+
+# REGISTRO DE RESERVAS
+
+reserva1 = Reserva("2026-11-26", "08:00", "10:00")
+reserva2 = Reserva("2026-11-26", "10:00", "12:00")
+
+aula1.agregar_reserva(reserva1)
+aula2.agregar_reserva(reserva2)
+
+
+# CONSULTA DE DISPONIBILIDAD
+
+lista_aulas = [aula1, aula2, aula3]
+
+docente1.consultar_disponibilidad(
+    lista_aulas,
+    "2026-11-26",
+    "08:00",
+    "09:00"
+)
+
+
+# VERIFICAR CONFLICTO
+
+nueva_reserva = Reserva("2026-11-26", "08:30", "09:30")
+
+print("\n¿Existe conflicto en el aula A101?")
+print(nueva_reserva.verificar_conflicto(aula1))
