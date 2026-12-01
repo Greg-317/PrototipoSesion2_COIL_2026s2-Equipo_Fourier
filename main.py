@@ -59,6 +59,19 @@ class Aula:
 
         print(f"Conflicto: el aula {self.codigo} ya está ocupada.")
         return False
+    
+    def consultar_reservas_por_fecha(self, fecha):
+        print(f"\nReservas del aula {self.codigo} para el {fecha}:")
+
+        encontradas = 0
+
+        for reserva in self.reservas:
+            if reserva.fecha == fecha:
+                print(f"- {reserva.hora_inicio} - {reserva.hora_fin}")
+                encontradas += 1
+
+        if encontradas == 0:
+            print("No existen reservas para esta fecha.")
 
 
 class Reserva:
@@ -119,3 +132,8 @@ nueva_reserva = Reserva("2026-11-26", "08:30", "09:30")
 
 print("\n¿Existe conflicto en el aula A101?")
 print(nueva_reserva.verificar_conflicto(aula1))
+
+# CONSULTA DE RESERVAS POR FECHA
+
+aula1.consultar_reservas_por_fecha("2026-11-26")
+aula1.consultar_reservas_por_fecha("2026-11-27")
