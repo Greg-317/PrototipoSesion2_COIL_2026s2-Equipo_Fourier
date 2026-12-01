@@ -58,6 +58,9 @@ class Aula:
 
 class Reserva:
     def __init__(self, fecha, hora_inicio, hora_fin):
+        if hora_inicio >= hora_fin:
+            raise ValueError("La hora de inicio debe ser anterior a la hora de fin.")
+
         self.fecha = fecha
         self.hora_inicio = hora_inicio
         self.hora_fin = hora_fin
